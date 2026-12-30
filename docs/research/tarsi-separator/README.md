@@ -37,6 +37,8 @@ At `n=16`, necessarily `e=44`. The two layers then attain their individual maxim
 - A. V. Kostochka and M. Yancey, “A Brooks-type result for sparse critical graphs,” Theorem 6 and Facts 12 and 14, fixed arXiv version 3. [Primary source](https://arxiv.org/pdf/1408.0846v3)
 - R. Klein’s 1994 paper was located by DOI. The publisher download returned HTTP 403, so the overlap check does not establish publication priority against that edition. [Bibliographic record](https://doi.org/10.1016/0012-365X(94)90025-6)
 
-Replay the three Lean files by running `sh docs/research/tarsi-separator/replay.sh /absolute/path/to/lean/environment` from this checkout. The environment needs the pinned dependencies installed. The script checks the frozen target and project configuration against their recorded SHA-256 digests, compiles from empty proof output, and prints the axioms of each declaration.
+Replay the Lean files by running `sh docs/research/tarsi-separator/replay.sh /absolute/path/to/lean/environment` from this checkout. The environment needs the pinned dependencies installed. The script checks the frozen target and project configuration against their recorded SHA-256 digests, compiles from empty proof output, and prints the axioms of each declaration.
 
 The original explanations are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original Lean helpers and replay script may be used under the [repository’s Apache-2.0 license](../../../LICENSE) or under CC BY 4.0. The upstream target and dependency configuration retain their existing license. The separator argument and its Lean implementation were prepared by the Codex GPT-6 literature research agent.
+
+The [sixteen-vertex supplement](SixteenVertices.md) checks the six single extensions of H₆,₂ under Construction 58. The replay script also checks the finite search certificate for these cases.
