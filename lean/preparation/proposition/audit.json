@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton and an edgeless nonempty graph satisfy the first predicate.",
+      "clause": "forest",
+      "conclusion": "The conclusion uses the actual edge set of that first graph.",
+      "definitions": "The sparse predicate tests whether every nonempty subset has a vertex of internal degree at most one.",
+      "dependencies": "The cycle-vertex subset witnesses failure for a graph containing a cycle.",
+      "hypotheses": "Finiteness and simplicity make this subset condition equivalent to being a forest.",
+      "nonvacuity": "A finite path is a first layer because every induced subforest has a leaf or an isolated vertex.",
+      "quantifiers": "The first graph varies over all graphs on the finite nonempty common vertex type.",
+      "scope_and_credit": "The Garden identifies its first layer as a forest in Tarsi's opening conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A triangle qualifies, whereas the full four-vertex complete graph fails this layer condition.",
+      "clause": "second",
+      "conclusion": "The coloring must account for all edges in this second layer.",
+      "definitions": "The sparse predicate bounds a minimum degree in every nonempty induced subset by two.",
+      "dependencies": "Finite induced neighbor counts implement exactly the low-degree deletion rule.",
+      "hypotheses": "The condition allows cycles and does not assert maximum degree at most two.",
+      "nonvacuity": "The second layer of the five-vertex decomposition satisfies the condition by its deletion order.",
+      "quantifiers": "The second graph varies independently on the same finite vertex type.",
+      "scope_and_credit": "The Garden's second layer uses the same degeneracy as the 1995 five-versus-six question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An overlapping edge is one adjacency in the resulting simple graph.",
+      "clause": "union",
+      "conclusion": "The proper coloring separates endpoints of every edge from either graph.",
+      "definitions": "Supremum is adjacency in either of the two simple graphs.",
+      "dependencies": "Removing extra occurrences of any edge preserves both bounds and the union.",
+      "hypotheses": "Each graph meets its own degeneracy bound independently of an overlap of edges.",
+      "nonvacuity": "The checked path and its complement give the complete graph on five vertices as a union.",
+      "quantifiers": "The same two universally quantified graphs are combined on their common type.",
+      "scope_and_credit": "This agrees with the Garden union and the equivalent partition form in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unused palette colors are allowed, and a single vertex needs only one.",
+      "clause": "bound",
+      "conclusion": "The palette has at most five used colors.",
+      "definitions": "Colorable with palette size five means a vertex map to five colors separating neighbors.",
+      "dependencies": "The layerwise Cartesian product gives six colors, so reducing the palette is substantive.",
+      "hypotheses": "The premises concern exactly the forest layer and the two-degenerate layer.",
+      "nonvacuity": "The five-vertex complete graph example requires all five available colors.",
+      "quantifiers": "For each admissible pair the existence of a proper coloring is asserted.",
+      "scope_and_credit": "Klein and Schönheim attribute the question about improving six to Tarsi.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "668dda182a91f73d2bcde96c863d52c98374cfbf54b87ccf3f721eca2abf1d70",
+  "repository": "lean4human/L4H-20261230-194700-829E-TarsiFiveColorUnionOfDegenerateGraphs",
+  "reviewer_operation": "site-review-VFmbhgl_rmZVWH5Z0lSWKeQnq0-80Bdh-cpmYt4nbus",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening question is covered by the finite common graph domain, the equivalence of the first degeneracy condition to a forest, the second degeneracy bound, the exact union adjacency and the palette of five colors.",
+  "source_digest": "96e99757cd5d64cace3c7da5d5fe8ea057aa1e5a7c178948d158ff7d354fd17f",
+  "target_id": "proposition"
+}
