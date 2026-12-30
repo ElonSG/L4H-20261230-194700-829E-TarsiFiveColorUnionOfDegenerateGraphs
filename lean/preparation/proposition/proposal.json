@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a forest",
+      "id": "forest",
+      "lean_fragment": "sparseOrder F 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2 $-degenerate",
+      "id": "second",
+      "lean_fragment": "sparseOrder D 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "union",
+      "id": "union",
+      "lean_fragment": "F ⊔ D",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5 $-colourable",
+      "id": "bound",
+      "lean_fragment": "Colorable 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d490433f582abe2027211c559e0e3046b8ff16ba",
+  "reading": {
+    "en": {
+      "contribution": "Five is the smallest possible uniform bound in view of the complete graph on five vertices.",
+      "credit": "Michael Tarsi is credited with this conjecture in the Garden and the 1995 article. The degeneracy predicate follows @ishaanzee’s Open Math Agents statement.",
+      "motivation": "Can one save a color over pairing the two given colorings?",
+      "statement": "If $F$ is a forest and $D$ is a $2$-degenerate graph on the same vertices, can the union of their edges always be properly colored at the vertices with at most five colors?",
+      "title": "Tarsi’s five-color conjecture for the union of two degenerate graphs"
+    },
+    "zh": {
+      "contribution": "五阶完全图的例子说明，若此上界成立，它就是最小的统一上界。",
+      "credit": "原帖和 1995 年论文均将这条猜想归于 Michael Tarsi。退化度判据参考 Open Math Agents 的 @ishaanzee 所写声明。",
+      "motivation": "与直接组合两种着色相比，能否少用一种颜色？",
+      "statement": "若 $F$ 是森林，$D$ 是同一顶点集上的 $2$ 退化图，两图的并图是否总能用至多五种颜色作正常顶点着色？",
+      "title": "Tarsi 的退化图并图五色猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-194700-829E-TarsiFiveColorUnionOfDegenerateGraphs",
+  "review_scope": {
+    "boundary_cases": "A single vertex is allowed and needs just one color.",
+    "correspondence": {
+      "conclusion": "Five colors suffice for the edge union.",
+      "correspondence": "Edge union is the graph join in the subgraph order. The forest hypothesis uses the equivalent one-degeneracy criterion.",
+      "definitions": "Every nonempty vertex subset has a vertex with at most the stated number of neighbors in that subset. This is the elimination criterion on finite graphs.",
+      "hypotheses": "The two degeneracy bounds are one and two.",
+      "reviewer": "site-review-VFmbhgl_rmZVWH5Z0lSWKeQnq0-80Bdh-cpmYt4nbus",
+      "scope": "Finite simple graphs. Edge sets may overlap in a union.",
+      "source_statement": "If $F$ is a forest and $D$ is a $2$-degenerate graph on the same vertices, can the union of their edges always be properly colored at the vertices with at most five colors?"
+    },
+    "dependencies": "Mathlib simple graphs, vertex coloring and finite sets.",
+    "domains": "Nonempty finite vertex sets.",
+    "nonvacuity": "Edgeless graphs on a single vertex satisfy the degree requirements.",
+    "preparer": "site-publication-d490433f582abe2027211c559e0e3046b8ff16ba",
+    "reviewer": "site-review-VFmbhgl_rmZVWH5Z0lSWKeQnq0-80Bdh-cpmYt4nbus",
+    "source_sha256": "96e99757cd5d64cace3c7da5d5fe8ea057aa1e5a7c178948d158ff7d354fd17f",
+    "target_digest": "9b3ac9ff6a085e7e95f5e5eb084617d1320bbf33322684eb0811f02a3422698e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael Tarsi"
+    ],
+    "locator": "Open Problem Garden 46533, opening conjecture",
+    "path": "README.md",
+    "prior_credit": "Michael Tarsi is credited with this conjecture in the Garden and the 1995 article. The degeneracy predicate follows @ishaanzee’s Open Math Agents statement.",
+    "revision": "d490433f582abe2027211c559e0e3046b8ff16ba",
+    "sha256": "96e99757cd5d64cace3c7da5d5fe8ea057aa1e5a7c178948d158ff7d354fd17f"
+  },
+  "source_digest": "96e99757cd5d64cace3c7da5d5fe8ea057aa1e5a7c178948d158ff7d354fd17f",
+  "sources": {
+    "README.md": {
+      "sha256": "96e99757cd5d64cace3c7da5d5fe8ea057aa1e5a7c178948d158ff7d354fd17f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\nimport Mathlib.Data.Nat.Sqrt\n\ndef sparseOrder {V : Type} (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) : Prop :=\n  ∀ S : Finset V, S.Nonempty → ∃ v ∈ S, (S.filter fun w => G.Adj v w).card ≤ k\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [Nonempty V] (F D : SimpleGraph V)\n    [DecidableRel F.Adj] [DecidableRel D.Adj],\n    sparseOrder F 1 → sparseOrder D 2 → (F ⊔ D).Colorable 5\n",
+    "state": "preparing",
+    "target_digest": "9b3ac9ff6a085e7e95f5e5eb084617d1320bbf33322684eb0811f02a3422698e"
+  },
+  "target_id": "proposition"
+}
