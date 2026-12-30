@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-194700-829E-TarsiFiveColorUnionOfDegenerateGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9b3ac9ff6a085e7e95f5e5eb084617d1320bbf33322684eb0811f02a3422698e",
+      "source": {
+        "revision": "d490433f582abe2027211c559e0e3046b8ff16ba",
+        "path": "README.md",
+        "sha256": "96e99757cd5d64cace3c7da5d5fe8ea057aa1e5a7c178948d158ff7d354fd17f",
+        "authors": [
+          "Michael Tarsi"
+        ],
+        "locator": "Open Problem Garden 46533, opening conjecture",
+        "prior_credit": "Michael Tarsi is credited with this conjecture in the Garden and the 1995 article. The degeneracy predicate follows @ishaanzee’s Open Math Agents statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "If $F$ is a forest and $D$ is a $2$-degenerate graph on the same vertices, can the union of their edges always be properly colored at the vertices with at most five colors?",
+          "title": "Tarsi’s five-color conjecture for the union of two degenerate graphs",
+          "value": "Five is the smallest possible uniform bound in view of the complete graph on five vertices."
+        },
+        "zh": {
+          "statement": "若 $F$ 是森林，$D$ 是同一顶点集上的 $2$ 退化图，两图的并图是否总能用至多五种颜色作正常顶点着色？",
+          "title": "Tarsi 的退化图并图五色猜想",
+          "value": "五阶完全图的例子说明，若此上界成立，它就是最小的统一上界。"
+        }
+      }
+    }
+  }
 }
