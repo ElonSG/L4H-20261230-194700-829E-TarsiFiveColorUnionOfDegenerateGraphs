@@ -1,5 +1,9 @@
 import Mathlib.Data.List.Basic
 
+/-! This is the original contracted-forest model. Its reduction from a full
+graph decomposition had an invalid five-clique assumption. See SixteenVertices.md
+for the correction and the independent saturated-core proof. -/
+
 namespace TarsiOreBoundary
 
 /-- Positive sizes of the three groups in Kostochka–Yancey's Construction 58

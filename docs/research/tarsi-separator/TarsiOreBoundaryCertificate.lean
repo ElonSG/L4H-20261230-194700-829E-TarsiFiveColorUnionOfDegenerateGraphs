@@ -1,5 +1,8 @@
 import TarsiOreBoundary
 
+/-! The certificate checks the finite contracted-forest model. See
+SixteenVertices.md for the corrected scope and independent proof. -/
+
 namespace TarsiOreBoundary
 
 def row0_0 : List State := [
